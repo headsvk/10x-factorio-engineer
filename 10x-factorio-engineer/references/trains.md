@@ -97,6 +97,16 @@ refueling station when fuel is low, then resume the original schedule automatica
 train's actual cargo. A wildcard interrupt can route a train to a station whose name contains
 an icon matching the cargo — enabling a single generic train to self-route to the right unloader.
 
+**Interrupts are only checked when a train departs a stop (FFF-389).** A train already
+travelling, or sitting at a stop waiting on its wait condition, won't divert the moment fuel
+runs low — it notices at its next departure. Conditions read accordingly: "At specified
+station" means *departing from* that stop, and "Destination full or no path" is evaluated at
+the moment of departure. Design consequences:
+- Set refuel thresholds with a full leg of margin, since the check can be a whole trip late.
+- Nothing stops an interrupt re-triggering as the train leaves its own target. Most
+  conditions self-clear (an unload wildcard can't fire on an empty train), but to force a
+  *different* station add "Not at specified station" naming the interrupt's own target.
+
 ### Signal rules (from Tutorial:Train_signals)
 **Wiki:** https://wiki.factorio.com/Tutorial:Train_signals
 

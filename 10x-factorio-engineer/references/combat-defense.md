@@ -120,10 +120,25 @@ expensive evolution-wise**: 500 destroyed nests alone reaches 50%. Aggressive ea
 expansion buys territory at the price of a harder enemy, which is the argument for
 artillery-clearing *after* the defence line is built rather than before.
 
-Nest-proximity note: expansion score per chunk is 1.0 when no player structures or
-spawners sit within 3 chunks (taxi-cab distance), degrading to a floor of 0.002 as nearby
-structures accumulate — so dense building genuinely deters expansion in its immediate
-neighbourhood.
+**How expansion picks a target (2.1 mechanics, Wiki: Enemies + 2.1.13 changelog).**
+- Every 10–60 min (default settings; faster as evolution rises) one candidate chunk is
+  picked at random, weighted by score, and a group from the nearest spawners walks there to
+  found a nest or worm. 2.1.13 halved the **early-game max group size (20 → 10)** and raised
+  the per-unit build cooldown from 5 s to 30 s, so expansions now settle more slowly.
+- **Candidates only exist 3–5 chunks out from existing spawners** (Euclidean), must be ≥80%
+  land on Nauvis (marsh on Gleba), and need a score ≥ 0.2 — anything lower is dropped from
+  the pool. Score is 1.0 with no player structures within 3 chunks and no spawners within 6
+  (taxi-cab), so the practical maximum is ~0.88.
+- **One structure of any size marks a chunk as populated.** A single pipe or pole in a
+  candidate chunk cuts its score as much as a building would — the cheapest way to deny
+  expansion along a frontier.
+- **Scores don't refresh when you build *near* a candidate**, only when you build *inside*
+  one (or place/remove a tile there). After walling off a nest cluster, drop a structure or
+  tile into the candidate chunks themselves so the denial actually registers.
+- **A one-tile water gap blocks an expansion party's path** (the attempt fails and the chunk
+  leaves the pool), even though the player can step across it.
+- Since 2.1.13 an **alert fires when an expansion base is built inside radar coverage** —
+  radar along the frontier now doubles as an expansion warning system.
 
 ### Nauvis (Biters)
 **Wiki:** https://wiki.factorio.com/Enemies

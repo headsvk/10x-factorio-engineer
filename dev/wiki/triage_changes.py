@@ -109,6 +109,18 @@ FILE_HDR = re.compile(r"^--- a/(.*)\.md$")
 # has to go BEFORE IMG/LINK unwrapping — matching the icon URL keeps prose uses of the
 # phrase "Space Age" intact.
 BADGE = re.compile(r"\[!\[\]\([^)]*Space_age_icon[^)]*\)\s*Space Age\]\([^)]*\)")
+# Icon links. Until 2026-11 the renderer put the item name in the link text after the
+# icon (`[![](…/Copper_cable.png)Copper cable](/Copper_cable)`); since 2026-11-15 the
+# text is empty and the name only survives as the link title
+# (`[![](…/Copper_cable.png)](https://wiki.factorio.com/Copper_cable "Copper cable")`).
+# IMG would delete the icon and LINK would then unwrap an empty label, so every recipe
+# and stat row lost its item names and diffed as changed (200 of 250 pages). Unwrap the
+# new form to its title first, which yields the same text the old form produced.
+ICON_LINK = re.compile(r'\[!\[[^\]]*\]\((?:[^()]|\([^()]*\))*\)\]\(\S+?\s+"([^"]*)"\)')
+# ...except the Space Age marker icon, which used to be a bare empty-alt image (IMG
+# dropped it) but now also gets a "Space Age" title. Unwrapped, it would add the words
+# "Space Age" to every DLC row and nav entry, so delete it before ICON_LINK runs.
+SA_ICON_LINK = re.compile(r'\[!\[[^\]]*\]\([^)]*Space_age_icon[^)]*\)\]\([^)]*\)')
 # Stat cells arrive as nested HTML tables (`<table><tr><td>…`) rather than flattened text.
 HTML_TAG = re.compile(r"<[^>]+>")
 # YAML frontmatter block the renderer now prepends to every page.
@@ -120,7 +132,7 @@ BOILERPLATE = (
     "jump to navigation", "in other languages", "about factorio wiki",
     "disclaimers", "mobile view", "powered by mediawiki",
     "content is available under", "retrieved from", "categories:",
-    "hidden categor", "discussion [t]",
+    "hidden categor", "discussion [t]", "this page is protected",
 )
 # NB: entries are matched as substrings anywhere in the line, so a phrase that can
 # occur in real prose must not be added here. "mod portal" was tried for the old
@@ -154,6 +166,8 @@ def normalize(line: str, *, strip_marker: bool = True) -> str:
     """
     s = line[1:] if strip_marker else line
     s = BADGE.sub(" ", s)               # expansion badge, before the link unwrapping
+    s = SA_ICON_LINK.sub("", s)         # DLC marker icon, before the title unwrapping
+    s = ICON_LINK.sub(r"\1", s)         # 2026-11 icon form: name lives in the link title
     s = IMG.sub("", s)
     s = LINK.sub(r"\1", s)              # [text](url) -> text
     s = URL.sub("", s)

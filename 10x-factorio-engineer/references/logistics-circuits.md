@@ -136,6 +136,7 @@ Belts are ideal for ore/plate/circuit highways where one item floods one directi
 - Pumps use electricity to push fluid in one direction and block backflow — they "pressurize" the downstream segment, keeping it as full as possible.
 - Pumps are **not needed for pressure** in 2.0 (pressure is gone). Use pumps for: splitting long pipelines to stay within the segment length limit, preventing backflow, and circuit-controlled fluid switching.
 - Pumps can be disabled by the circuit network, stopping all fluid flow through them — the standard pattern for circuit-controlled fluid routing.
+- **Fluid wagon pumps are more forgiving since 2.1.7:** a pump can attach to either end of a wagon's tank section, to wagons that aren't perfectly aligned, and to wagons on curved rails (max 3 pumps per wagon, one per tank section). Fluid stations no longer need pixel-exact stop placement.
 - **The old advice about placing pumps every N tiles to combat pressure loss is obsolete in 2.0.** This was a 1.x mechanic.
 
 ### Fluid Mixing
@@ -163,6 +164,23 @@ The circuit network lets entities communicate via integer signals. Two wire colo
 
 **What entities can connect:**
 Inserters, belts, splitters (2.0.67+), chests, train stops, mining drills, pumpjacks, pumps, offshore pumps, lamps, power switches, storage tanks, roboports, turrets, assembling machines, chemical plants, oil refineries, centrifuges, furnaces (2.0.35+), radars, agricultural towers, programmable speakers, and combinators.
+
+**2.1 additions worth designing around** (2.1.7 unless noted; Wiki: Circuit network):
+- **Pipes and pipes-to-ground** connect directly and can read either the local contents or
+  the **whole pipeline's** contents, plus fluid **temperature** — no storage tank needed as
+  a sensor. Storage tanks gain the same pipeline/temperature reads.
+- **Heat pipes** read temperature; **boilers and heat exchangers** can be enabled on a
+  condition — a heat network can now be load-managed without inserter tricks.
+- **Labs** read contents, current research cost and tech level, and can **set the current
+  research** on a condition (which locks manual switching on the tech tree) — research
+  queues can be automated, e.g. alternate infinite techs by science stock.
+- **"Read empty slots"** (2.1.21) on chests, logistic chests, cargo landing pads and the
+  platform hub — load-to-capacity logic without dividing contents by stack size.
+  Stack-limited (red-X'd) slots count as full.
+- **Rocket silo "Read launched"** (2.1.21) — 1-tick pulse per launch, for counting
+  shipments.
+- Every connectable entity now selects **which wires (red/green/both)** it reads for input
+  and, separately, writes for output.
 
 **Land mines are circuit-connectable too** (both circuit and logistic networks). Their
 only control behavior is **"Enable if"**, and it *triggers detonation* when the
@@ -231,9 +249,10 @@ Radars carry circuit signals without wires, and have **two modes of operation**:
 - Per-input wire selection: each condition and each output can specify which wire colours to read; **if both red and green are selected, their values are summed** before the comparison.
 
 **Selector combinator (2.0.7+):**
-Eight modes with Space Age, five in the base game (rocket capacity, quality filter and quality
-transfer are Space Age-only):
-- **Select input** — sorts input signals by value and outputs one: sort descending (highest), sort ascending (lowest non-zero), or by index position.
+Nine modes with Space Age, five in the base game (rocket capacity, quality filter, quality
+transfer and quality select are Space Age-only):
+- **Select input** — sorts input signals by value and outputs one: sort descending (highest), sort ascending (lowest non-zero), or by index position. Since 2.1.21 the index takes a **comparator** (`=`, `>`, `<`…, default `=`), so one combinator can output a *range* — the N highest or N lowest signals — instead of a single pick.
+- **Quality select** (Space Age, 2.1.21) — when one signal arrives at several qualities, passes only the highest *or* lowest quality of each, keeping its value. Works on fluids/virtual signals too if a constant combinator gave them a quality. Handy for "use the best quality available" requests.
 - **Count inputs** — outputs the count of unique non-zero input signals on a chosen output channel.
 - **Random input** — passes through a random input signal every N game ticks (default: every tick).
 - **Stack size** — outputs the stack size of each input item signal. Ignores fluids and virtual signals. Useful for train loading logic: "insert until wagon has N stacks".

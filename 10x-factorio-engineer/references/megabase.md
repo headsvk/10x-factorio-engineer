@@ -104,6 +104,14 @@ These benchmark results are the basis for most UPS advice in the community.
 
 **Beacon array sizing (the numbers that decide a block's shape):**
 
+> ⚠️ In 2026-11 the wiki **removed its "Beacon arrays" section as outdated for 2.0** (the
+> source of the row/multi-row formulas below). The coverage geometry — how many beacons a
+> layout needs and how many reach each machine — is still plain counting and holds. What
+> changed in 2.0 is the *payoff*: total effect grows with **√(beacons per machine)**, so
+> each extra beacon is worth less (normal quality: 4 beacons = 3.0× one module's effect,
+> 8 = 4.24×, 12 = 5.2× — doubling 4→8 buys only ~41% more). Treat "maximise beacons per
+> machine" layouts as a power/space trade-off to re-evaluate, not a default.
+
 Theoretical maximum beacons around a *single isolated* building, by footprint:
 
 | Building footprint | Max beacons | Combined effect vs 1 beacon |
@@ -155,12 +163,14 @@ Foundry, biochamber, and electromagnetic plant each have a **built-in 50% produc
 | Technology | Key breakpoints |
 |---|---|
 | Processing unit productivity | Level 13: EM plants with legendary prod modules hit the 300% productivity cap. Level 25: EM plants hit 300% cap with no modules. |
-| Low density structure productivity | Level 15: Foundries with legendary prod modules hit 300% cap. Level 25: Foundries hit 300% cap with no modules. |
-| Steel plate productivity | Level 15: Foundries with legendary prod modules hit 300% cap. Level 25: Foundries hit 300% cap with no modules. |
+| Low density structure productivity | Level 15: Foundries with legendary prod modules hit 300% cap. Level 25: Foundries hit 300% cap with no modules. Level 30: electric furnaces / assemblers hit 300% cap with no modules — the point where non-foundry builds stop needing modules for it. |
+| Steel plate productivity | Level 15: Foundries with legendary prod modules hit 300% cap. Level 25: Foundries hit 300% cap with no modules. Level 30: electric furnaces / assemblers hit 300% cap with no modules — the point where non-foundry builds stop needing modules for it. |
 | Plastic bar productivity | Level 10: Cryogenic plants with legendary prod modules hit 300% cap. Level 15: Biochambers with legendary prod modules hit 300% cap. Level 25: Biochambers hit 300% cap with no modules. Level 30: Cryogenic plants hit 300% cap with no modules. |
 | Rocket fuel productivity | Level 10: Cryogenic plants with legendary prod modules hit 300% cap. Level 15: Biochambers with legendary prod modules hit 300% cap. Level 25: Biochambers hit 300% cap with no modules. Level 30: Cryogenic plants hit 300% cap with no modules. |
 | Rocket part productivity | Level 20: Rocket silos with legendary prod modules hit 300% cap. Level 30: Rocket silos hit 300% cap with no modules. |
 | Mining productivity | Level 50: Big mining drills mining scrap saturate **one side** of a turbo belt. Level 110: Big mining drills saturate an **entire** turbo belt. |
+
+**Silo quality raises launch throughput (2.1).** Since 2.1 the rocket silo's launch animation runs faster at higher quality — not shown anywhere in the UI, and modules/beacons don't affect it (they only speed rocket-part crafting). Minimum launch interval (Space Age): normal ~27 s (≈2.2 launches/min) → legendary ~18.3 s (≈3.3/min, +47%). When a silo is launch-bound rather than part-bound, upgrade its quality before building another.
 
 **Drill quality extends patch life, and it compounds.** Quality reduces resource drain on
 miners and pumpjacks by **−16.67% (1/6) per tier-level** — ×5 at legendary — and that

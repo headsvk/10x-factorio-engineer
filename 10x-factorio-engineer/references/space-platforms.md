@@ -17,9 +17,13 @@ a safe environment to learn the mechanics before committing to travel.
   build zone extending north from each thruster
 - The entire platform foundation acts as a power grid — **no power poles
   needed anywhere**
-- No robots/roboports, no railway entities, no burner devices on platforms
-  (chests and containers are allowed)
-- Rockets have a **1-ton payload cap** — each foundation tile weighs 0.2 tons; the hub itself weighs 20 tons (pre-placed, not rocketted). Cargo bays do not add weight, only foundation tiles do.
+- No robots/roboports, no railway entities, no burner devices on platforms — and **no
+  chests** (nor landing pad unloading bays). The hub is the platform's storage; extend it
+  with cargo bays. Robots aren't missed for upkeep: the hub builds ghosts itself and spends
+  repair packs automatically.
+- **Undergrounds don't bridge empty space.** Underground belts and pipe-to-ground pairs need
+  foundation under every tile they pass beneath, so you can't hop a gap in the hull.
+- Rockets have a **1-ton payload cap** — each foundation tile weighs 0.2 tons; the hub itself weighs **40 tons** (pre-placed, not rocketted; the wiki corrected this from 20 t in 2026-10). No building adds weight — only the foundation under it, cargo bays included. An asteroid collector's front 1×3 overhangs empty space, so it adds no foundation and no weight.
 - Maximum platform size: **200 tiles north** from the center of the hub.
 - If the **hub is destroyed**, the entire platform and all contents are permanently lost. The hub cannot be removed.
 - **Player travel:** a player traveling to a platform occupies the entire rocket — no inventory items allowed except equipped armor/weapons. Ship everything else separately.
@@ -28,20 +32,28 @@ a safe environment to learn the mechanics before committing to travel.
 - Players aboard a platform are **locked inside the hub and cannot walk around** — you operate entirely through remote view until dropping to a surface.
 - ⚠️ **Spoiled eggs hatch on platforms.** Biter and pentapod eggs that spoil in the hub or on a belt spawn enemies exactly as they would on the ground, and those enemies neither suffocate nor take environmental damage — they simply attack the platform. Egg freight needs the same spoilage discipline in orbit as on Gleba.
 
-### Shape Matters — Go Narrow
-Platform width determines drag. Narrower platforms move significantly
-faster. This also means fewer asteroids to deal with, which reduces ammo
-consumption — all efficiency factors compound starting with platform shape.
-- Build **long north-south, not wide east-west**
-- Thrusters are always south — design the platform to be a tall rectangle
-- **Optimal thruster count = as many as fit without widening the platform.** Drag
-  depends strongly on platform **width in tiles** and only weakly on mass, so widening
-  the platform to fit another thruster adds drag that cancels the extra thrust — at a
-  fixed fuelling rate it makes the platform *slower*. Each thruster is 4 tiles wide, so
-  a 32-tile-wide platform tops out at 8. Stacking thrusters vertically along the same
-  south edge does not widen the platform and so does not pay this penalty.
-- Thrust has diminishing returns in thrusters or fuel **alone**; scaling both together
-  is what gives linear gains
+### Shape and Weight — Drag Is Now About Mass (2.1.21)
+⚠️ **2.1.21 changed platform drag to depend on weight rather than width.** Through 2.1.20
+drag was driven almost entirely by platform **width**, which made "go long and narrow" and
+"add thrusters only until they would widen the hull" the core design rules. Those rules —
+and every 2.0-era blueprint, guide or wiki graph built on them — no longer describe top
+speed. (As of 2026-11 the wiki's Thruster page still carries its width-based formula and
+graphs under a "not yet updated for 2.1" banner; don't plan speed from them.)
+
+What follows for design now:
+- **Weight is the speed lever.** Drag scales with platform mass (and speed), so every
+  foundation tile (0.2 t) costs top speed regardless of where it sits. Trim unused
+  foundation; a compact hull beats a sprawling one at the same thrust.
+- **Width no longer caps useful thruster count.** Widening the south edge to fit more
+  thrusters no longer adds width-drag that cancels the thrust; what it costs is the
+  foundation weight it takes.
+- **A narrow front still means fewer impacts.** Asteroids that miss the hull are harmless,
+  so a slim forward profile still reduces how much defence and ammo a trip needs — that
+  argument for narrow platforms is independent of drag.
+- Thrusters are always on the south edge, so platforms still travel "up" the screen.
+- Thrust has diminishing returns in thrusters or fuel **alone**; scaling both together is
+  what gives linear gains (wiki, pre-2.1.21 analysis — the thrust side is unaffected by the
+  drag change, but re-check exact curves once the wiki is updated).
 
 ### Asteroid Processing
 Three types: **metallic** (→ iron ore), **carbonic** (→ carbon),
@@ -58,8 +70,13 @@ Three types: **metallic** (→ iron ore), **carbonic** (→ carbon),
   from the ground. A small assembly machine making firearm magazines from
   iron ore (crushed from metallic asteroids) is standard
 - Use circuit logic on crushers to swap recipes dynamically — reprocessing
-  unwanted chunk types to get needed ones. Circuits don't benefit from
-  productivity modules but greatly improve efficiency
+  unwanted chunk types to get needed ones. Reprocessing recipes accept **neither
+  productivity nor quality modules** (crushing recipes take both), so module the crushing
+  crushers and leave reprocessors bare
+- **Reprocessing outcomes are mutually exclusive (2.1):** one reprocessing craft returns at
+  most one chunk — usually the same type, sometimes another, sometimes nothing. Older guides
+  describing independent rolls that could return up to three chunks per craft are out of
+  date, so budget reprocessing as a net loss of chunks, never a multiplier
 - Dump unwanted items overboard with inserters pointing off the edge — this
   is the intended mechanic, not a trick
 - **Quality modules do nothing in reprocessing recipes** (the "space casino" nerf,
@@ -96,7 +113,7 @@ the next size down**, so ammo demand cascades:
 | Size | Spawns | On destruction | HP (normal / promethium) | Key resistances |
 |------|--------|----------------|--------------------------|-----------------|
 | Huge | Beyond Aquilo | → **3 big** | 5000 / 10000 | Laser 99%, Physical **3000**/10% |
-| Big | Beyond Fulgora and Gleba | → **3 medium** | 2000 / 4000 | Laser 95%, Physical **2000**/10% |
+| Big | Beyond Fulgora and Gleba, **and in stationary Aquilo orbit** | → **3 medium** | 2000 / 4000 | Laser 95%, Physical **2000**/10% |
 | Medium | In space, and orbit of every planet except Nauvis | → **3 small** | 400 / 800 | Laser 90%, Physical 10% |
 | Small | Never spawns naturally (only from splits) | → **2 chunks** | 100 / 200 | Laser 20% |
 | Chunk | Only type in Nauvis orbit | collectable resource | no health | harmless |
@@ -118,6 +135,13 @@ Planning consequences:
   tiles, big passes straight through destroying everything in its path, and huge will
   end the platform outright if nothing can kill it.
 - This is why Nauvis orbit is the safe starting ground — only small chunks appear there.
+- **Aquilo orbit is not safe while parked.** Big asteroids spawn there even with the
+  platform stationary, so an Aquilo-orbit platform needs rocket/railgun-grade defence,
+  not just the gun turrets that suffice parked over the inner planets.
+- **Impact damage depends on speed (2.1.13, retuned again in 2.1.21).** Asteroids now hit
+  far softer when the platform is stationary or crawling, so collision losses are mostly a
+  transit problem — another reason the slow, fuel-efficient throttle band costs less than it
+  looks. The impact descriptions above are for travel speed.
 
 ### Defense During Travel
 - Traveling to a new planet sends the platform through a **thick asteroid

@@ -99,7 +99,7 @@ plant has 5 module slots.
 **Additional scrap facts:**
 - Scrap **stack size: 200**. Mining yield per scrap entity: 1 scrap per deposit.
 - Recycler cycle time for scrap: **0.2 seconds** at crafting speed 1 (the recycler runs fast — scrap throughput is limited by belt speed, not recycler count).
-- Each probability is rolled **independently** — a single scrap cycle can produce more than one output item simultaneously.
+- **Outcomes are mutually exclusive (2.1):** each scrap cycle produces **at most one** item — never two at once. (Pre-2.1 guides describe independent rolls; the per-item expected rates above are unchanged, but a recycler's output can never exceed its input count.) Scrap recycling productivity research raises the yield.
 - Total output probability adds up to **60%** — recycling a full belt of scrap produces a belt that is only ~60% full on average.
 - **Quality does NOT affect scrap recycling output probabilities** — the chances listed above are fixed regardless of recycler quality. Higher quality recyclers only run faster (same speed bonus as other machines).
 - Further recycling the primary outputs (gears, circuits, etc.) can yield additional resources: iron plate, copper plate, plastic, and more — but chemistry products (crude oil, lubricant, coal, sulfur) cannot be recovered from scrap via recycling.
@@ -157,6 +157,10 @@ from scrap — both matter when closing loops in a logistic setup.
 Note: **Fulgoran lightning attractors are separate structures from the ruins themselves** — a plateau may have both ruins and one or more standalone lightning attractors. The attractor's priority (1,000) is the same as a player-built lightning rod, making early-landing natural protection much stronger than the ruins' own priority suggests.
 
 **Resources unique to Fulgora:** Scrap (only minable resource), Heavy oil (unlimited from oilsand offshore pump).
+Holmium ore comes **only** from recycling scrap. Holmium plate, supercapacitor and
+superconductor *can* be crafted off-planet, but holmium solution and electrolyte cannot be
+barrelled — so an off-Fulgora holmium chain has to import raw **holmium ore** and run the
+whole fluid stage locally.
 **No water on-planet.** Ice can come from scrap recycling (5% chance) — usable for water via melting.
 
 **Electromagnetic plant:** Speed 2, 5 module slots (more than assembler-3's 4).
@@ -205,7 +209,7 @@ Use productivity modules to amplify holmium plate output. Handles `electronics`,
   degrade over time, however long they run.
 - **Recipe-set freshness:** where no spoilable input is involved, the recipe fixes the
   output's freshness. Nutrients made from spoilage come out at **50%**, not 100%.
-- **Higher quality lengthens spoil time** for most spoilables — not just science packs.
+- **Higher quality lengthens spoil time** for most spoilables — not just science packs: **+30% per quality level** (legendary = 2.5× the normal spoil time).
 - **Fuel freshness is irrelevant.** A biochamber burning nearly-spoiled nutrients produces
   output just as fresh as one burning new ones, as long as nutrients aren't also a recipe
   *ingredient*. Don't build a fresh-fuel supply chain; feed the loop your oldest nutrients.
@@ -281,7 +285,8 @@ as fuel; the cycle is self-sustaining once primed.
 
 **Pentapod egg mechanics:**
 - Spoilage: 15 minutes → spawns a **Big premature wriggler** (enemy) when it spoils
-- Sources: natural egg rafts on-planet, stompers drop them, or biochamber can breed them
+- Sources: destroyed egg rafts (9 eggs from a full raft, 1–3 from a small one), mining the
+  shells stomper corpses leave behind (also yields stone + spoilage), or biochamber breeding
   (recipe: 30 nutrients + 1 egg + 60 water → 2 eggs, 15s — net +1 per cycle)
 - Stack size: 20. ⚠️ Never let eggs sit in chests — automate processing or use immediately
 - Required for: agricultural science pack (1 egg + 1 bioflux = 1 pack, 4s in biochamber)

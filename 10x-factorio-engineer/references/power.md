@@ -263,18 +263,40 @@ Both buildings cannot be crafted on any planet other than Fulgora (other planets
   capture more total strikes
 - Placing multiple rods in the same small area does not generate more
   power — coverage area is what matters, not density
+- **Storm budget (Wiki: Fulgora, Lightning rod):** storms last ~90 s of the 180 s cycle
+  (sunset → night → sunrise, ramping like solar in reverse) and deliver **~6.5 strikes per
+  chunk (32×32) per night**, each carrying **1 GJ**. An attractor banks `efficiency × 1 GJ`
+  per hit (normal rod 200 MJ, normal collector 400 MJ) up to its capacity (rod 500 MJ,
+  collector 1 GJ). Coverage radius is the attractor's reach; strikes whose source falls
+  within reach + 10 tiles are pulled onto it. (The Power production page's "one strike every
+  6.48 s" contradicts both pages and the wiki's own power tables — use per-night.)
+
+**The 150 MW drain makes lightning "use it or lose it".** Every *charged* attractor bleeds
+150 MW to ground on top of whatever the grid draws, so the fraction you actually keep is
+`net efficiency = efficiency × P / (P + 150 MW × N_charged)`. A normal rod holding 200 MJ
+with nothing pulling on it is empty in ~1.3 s. Consequences:
+- **Lightning only pays when the grid can soak it.** Attach large loads (or accumulators to
+  charge) to every attractor network; a rod island with little demand wastes most strikes.
+- Bigger connected networks reach far better net efficiency — on the wiki's 30-chunk
+  island estimate, going to ~150 chunks in range raises sustainable power ~10×, not 5×.
+- Rough sustainable **night-time** power for a large (~30-chunk) island: normal rods
+  ~200 MW (≈10% net), legendary rods ~640 MW (25%); normal collectors ~650 MW (30%),
+  legendary collectors ~2.85 GW (82%). **Halve these for round-the-clock power**, since the
+  day half runs off accumulators.
 
 **Accumulator sizing:**
 - Lightning storms only happen at night — accumulators must power the entire
   day cycle from stored charge
-- Fulgora day/night cycle is 180 seconds. To sustain X MW through the day:
-  `Accumulators needed = X MW × 90s ÷ 5 MJ (per accumulator) = X × 18`
-- Example: 100 MW base needs ~1800 normal accumulators just for daytime power
-- A single lightning strike can spike to 2 GW and charge a bank
-  almost instantly — the limiting factor is total storage capacity,
-  not charge rate
+- Fulgora's cycle is 180 s. The wiki recommends storage for **~60% of the cycle** to be
+  safe (storms ramp in and out): `storage = X MW × 108 s` → **~22 normal accumulators per
+  MW** (5 MJ each), down to ~4 per MW at legendary.
+- Example: 100 MW base needs ~2,200 normal accumulators just to ride out the day
+- Accumulators charging at night add 0.3–0.75 MW of load *each* — size the night-time
+  lightning budget for base load **plus** recharge
 - Quality accumulators store more per tile — upgrade accumulators before
-  worrying about rod quality
+  worrying about rod quality. Even so, accumulators are the least space-dense part of a
+  Fulgora grid; if land is the limit, cover the day with steam (solid fuel from scrap
+  through heating tower + heat exchangers), which is bounded by ice-for-water instead
 
 **Rod vs Collector choice:**
 - Legendary lightning collectors have 100% efficiency vs 50% for
