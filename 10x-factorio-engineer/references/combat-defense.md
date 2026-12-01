@@ -148,6 +148,10 @@ artillery-clearing *after* the defence line is built rather than before.
 - Circuit network target priorities help conserve ammo — set rocket turrets
   to Behemoth-only, lasers handle the rest
 - Setting laser turrets to prioritize spitters reduces damage taken in large attacks
+- **Boxing a spawner in no longer neutralises it (2.1.7).** A biter/spitter spawner blocked
+  from spawning units now emits a cloud of damaging acid, so the old trick of walling or
+  building around nests to stop them spawning just gets those structures eaten. Clear the
+  nest (or leave it room) instead of entombing it
 
 ### Vulcanus (Demolishers)
 **Wiki:** https://wiki.factorio.com/Enemies (Demolisher section)

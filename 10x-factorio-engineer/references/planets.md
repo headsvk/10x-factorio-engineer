@@ -8,7 +8,7 @@ This file covers Space Age planet strategies and the science packs unlocked by e
 
 ### General Space Age Progression
 **Wiki:** https://wiki.factorio.com/Space_Age
-**What Space Age adds:** 4 new planets, space platforms, 5 new science packs, 22 new buildings, 5 new weapons, 2 new enemy types, 30 new intermediate products, 8 hours of original music. End goal: build a space platform capable of reaching the solar system edge (not just launching a rocket).
+**What Space Age adds:** 4 new planets, space platforms, 5 new science packs, 22 new buildings, 5 new weapons, 2 new enemy types, 30 new intermediate products, 8 hours of original music. End goal: build a space platform capable of reaching the solar system edge (not just launching a rocket). Since 2.1.7 the edge is unlocked by its own technology (*Stellar discovery solar system edge*, gated on Railgun + Fusion reactor research) and promethium science comes *after* it — so **biter egg handling and a captive spawner are no longer required to win**. Biter eggs remain only for promethium science and optional egg-based nutrients; a run that wiped out every Nauvis spawner is still winnable.
 
 Space Age is actually **four** mods bundled together: Space Age (planets/platforms),
 **Recycler** (the recycler machine + recycling recipes), Quality (item quality tiers),
@@ -54,6 +54,10 @@ Demolishers patrol but have fixed paths. Calcite + lava = free smelting.
 - Water: no natural water. Obtained via acid neutralisation (sulfuric acid + calcite → water + stone) or steam condensation.
 - Iron ore / copper ore: very limited (volcanic rock only) — get plates from lava processing instead.
 - Stone: byproduct of lava → molten iron/copper processing.
+- **Lava is a free, instant item void.** An inserter dropping into lava deletes its whole
+  hand in one tick (since 2.1.9 — previously one item per tick, like dumping into space,
+  which is still 1 item/tick). Stack/bulk inserters pointed at a lava tile make a
+  full-speed sink for surplus stone or other byproducts; no recycler or chest needed.
 
 **Demolisher territories:**
 - Each territory belongs to exactly one demolisher. Territories are Voronoi-like, tightly packed, non-overlapping.

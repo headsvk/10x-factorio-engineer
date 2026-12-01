@@ -223,6 +223,13 @@ Generators per reactor = 2 × (1 + neighbor_count)
 - Unlike every other generator, **plasma temperature is variable** and set by the neighbour
   bonus — 1,000,000 °C with no bonus, scaling up as links are added. Power output follows the
   plasma heat, not the fuel rate.
+- **Part-load plants waste the bonus — pulse them.** Because the neighbour bonus scales with
+  each neighbour's *current* output, a multi-reactor plant idling below max load extracts
+  less energy per fuel cell than it could. The wiki's community fix ("pulsed coolant
+  fusion"): share coolant between the reactors and meter it with a circuit-controlled pump,
+  so the reactors run at full output in sync and then halt when their reserves run dry,
+  while the generators keep running off their internal plasma buffers. Only worth building
+  when a fusion plant spends long periods well below capacity.
 
 **Fusion vs Nuclear:**
 - Fusion is strictly more power-dense and fuel-efficient at scale

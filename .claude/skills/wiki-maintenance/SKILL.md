@@ -6,7 +6,7 @@ description: Twice-monthly Factorio wiki re-crawl and strategy-reference refresh
 # Strategy Reference Maintenance (Twice Monthly)
 
 The split reference files in `10x-factorio-engineer/references/` embed facts crawled from the
-Factorio wiki, and `dev/wiki/` holds the full per-page corpus (649 pages, gitignored).
+Factorio wiki, and `dev/wiki/` holds the full per-page corpus (650 pages, gitignored).
 The wiki is actively updated, so this workflow re-crawls what changed and refreshes the
 embedded facts.
 
@@ -36,7 +36,7 @@ line is how the routine decides whether it's due, so it must be appended on ever
 python dev/wiki/crawl.py update --workers 1 > wiki-update.log 2>&1
 ```
 `update` queries the MediaWiki RecentChanges API (paginated, main namespace, translations
-and non-article titles filtered), intersects it with the 649 titles in `dev/wiki/urls.json`,
+and non-article titles filtered), intersects it with the 650 titles in `dev/wiki/urls.json`,
 and re-crawls the matches via Cloudflare into `pages/.staging/`, then diffs and promotes them.
 Do not hand-roll the API query — `crawl.py`'s `fetch_recent_changes()` is the one place
 the query (and its `rcend` bound) lives.
@@ -136,7 +136,7 @@ Update any facts that changed. Focus on **mechanics, strategic constraints, and 
 > **Keep the corpus single-format** *unless the filters demonstrably equate the formats*. A `pages/` directory holding a mix of renderer
 > formats diffs dirty on every page's first re-crawl regardless of filtering. After any
 > confirmed drift, normalise it once: delete `dev/wiki/pages/*.md` and run
-> `python dev/wiki/crawl.py crawl --workers 1` (~2 h for 649 pages, resume-safe).
+> `python dev/wiki/crawl.py crawl --workers 1` (~2 h for 650 pages, resume-safe).
 
 **Step 5 — Also check for new high-value pages:**
 ```bash
@@ -172,6 +172,6 @@ subpage whose parent is already tracked usually adds nothing.
 - `render: false` crawls won't follow links between unrelated pages — crawl each target URL directly
 - `dev/wiki/findings.md` tracks crawl history (gitignored, local only)
 - Cloudflare free tier (Quick Actions `/markdown` endpoint): 1 request/10 s, no daily cap — use `--workers 1`
-- `dev/wiki/pages/` is gitignored — regenerate with `python dev/wiki/crawl.py crawl` (~2 h for 649 pages at 1 req/12 s; resume-safe, so it can be interrupted and restarted)
+- `dev/wiki/pages/` is gitignored — regenerate with `python dev/wiki/crawl.py crawl` (~2 h for 650 pages at 1 req/12 s; resume-safe, so it can be interrupted and restarted)
 - `crawl.py update` appends its own `wiki update complete` line to `findings.md` — don't add a second one by hand
 - Leftover files in `dev/wiki/pages/.staging/` mean a previous crawl aborted before promoting them. Check their dates against the live copies: on 2026-07-30 seven files staged on 06-10 were newer than the April-era copies in `pages/`, so they were promoted rather than discarded.

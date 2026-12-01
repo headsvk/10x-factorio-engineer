@@ -255,7 +255,9 @@ Build fast, don't plan. Get red + green + blue science automated. The factory wi
 When you have 3+ science packs and throughput is the bottleneck, build a bus. The bus inflection point is typically at blue science — oil processing creates too many cross-dependencies for ad-hoc layouts. Trigger: adding one belt worth of iron plates requires moving 5 inserters.
 
 **Phase 3 — Train outposts alongside the bus (200 to ~500 SPM):**
-When nearby ore patches deplete (need to go 300+ tiles for fresh ore), add trains. Key trigger: running a belt >200–300 tiles. Also the right time to **smelt at the mine mouth** — plates stack to 100 vs ore stacks to 50, so a wagon holds 2× more resource-equivalent in plates. Trains handle ore and plates; the bus handles intermediates.
+When nearby ore patches deplete (need to go 300+ tiles for fresh ore), add trains. Key trigger: running a belt >200–300 tiles. Also the right time to **smelt at the mine mouth** — plates stack to 100 vs ore stacks to 50, so a wagon holds 2× more resource-equivalent in plates. Trains handle ore and plates; the bus handles intermediates. Since 2.1.25 the
+deconstruction planner has a **depleted-mining-drill filter**, so a partly exhausted field can
+be swept of dead drills in one drag (bots return them for reuse) without touching live ones.
 
 **Phase 4 — Trains as primary logistics (500 to ~1,000 SPM):**
 New production lines get train stops instead of bus connections. The bus narrows to a "local feeder" for a cluster of related assemblers. New ore → new mine outpost → train to central smelter → train to consumers. Each new factory module is self-contained.

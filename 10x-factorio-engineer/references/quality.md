@@ -81,6 +81,11 @@ in the recycler can upgrade products further. The loop is:
 Only run quality loops for high-value items where legendary stats matter (equipment,
 modules, beacons, key machines). Do not run quality loops on bulk intermediates.
 
+**Recycle-time rule of thumb (Wiki: Recycler).** A recycling recipe is usually the item's
+main recipe inverted at **1/16 of its craft time**, with a 25% return per ingredient (rolled
+independently) and no fluids back. The recycler's crafting speed is 0.5, so in practice an
+item recycles in **~1/8 of its craft time** — e.g. a 4 s battery recycles in 0.5 s.
+
 **⚠️ Recycling time now scales with output count (changed in 2.1.13).** Recipe generation
 scales recycle time with the item result count, so **things generally recycle much faster**
 than they used to — concrete, for example, recycles about **10× faster**. The older rule

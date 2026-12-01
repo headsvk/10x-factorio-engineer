@@ -25,7 +25,7 @@ a safe environment to learn the mechanics before committing to travel.
   foundation under every tile they pass beneath, so you can't hop a gap in the hull.
 - Rockets have a **1-ton payload cap** — each foundation tile weighs 0.2 tons; the hub itself weighs **40 tons** (pre-placed, not rocketted; the wiki corrected this from 20 t in 2026-10). No building adds weight — only the foundation under it, cargo bays included. An asteroid collector's front 1×3 overhangs empty space, so it adds no foundation and no weight.
 - Maximum platform size: **200 tiles north** from the center of the hub.
-- If the **hub is destroyed**, the entire platform and all contents are permanently lost. The hub cannot be removed.
+- If the **hub is destroyed**, the entire platform and all contents are permanently lost. The hub cannot be removed. Since 2.1.7 it is much tougher — **5000 HP (was 1000) with 50% impact resistance** — so a stray asteroid hit is no longer near-fatal, but sustained leaks through the defences still end the platform.
 - **Player travel:** a player traveling to a platform occupies the entire rocket — no inventory items allowed except equipped armor/weapons. Ship everything else separately.
 - **Foundation must be one connected area** — no detached islands and no holes. Plan expansions outward from the existing shape; you cannot pre-place a distant section and bridge to it later.
 - A new platform starts as a **10×10 foundation with the hub at its centre**, surrounded by empty space; nothing can be built on empty space, so expansion is the first job.
@@ -78,7 +78,9 @@ Three types: **metallic** (→ iron ore), **carbonic** (→ carbon),
   describing independent rolls that could return up to three chunks per craft are out of
   date, so budget reprocessing as a net loss of chunks, never a multiplier
 - Dump unwanted items overboard with inserters pointing off the edge — this
-  is the intended mechanic, not a trick
+  is the intended mechanic, not a trick. It is slow: one item leaves the hand **per tick**,
+  so a 16-item stack-inserter hand takes 16 ticks (unlike Vulcanus lava, which takes the
+  whole hand at once since 2.1.9). Size the dumping inserter count for the chunk surplus
 - **Quality modules do nothing in reprocessing recipes** (the "space casino" nerf,
   FFF-442). Put quality modules in the **crushers** — that's where the roll happens — and
   upcycle the resulting ore in a recycler loop. See `quality.md`.
@@ -195,6 +197,12 @@ building a normal platform and hoping to upgrade the hub in orbit.
   Small requests are batched into one rocket, and automated launches can use
   **mixed rockets** filled by hand or by inserters — so low-volume items no
   longer each cost a dedicated rocket
+- **Platform-to-platform transfers:** tick *"Provide materials to other platforms"* in a
+  hub and it fills logistic requests of other platforms in the same orbit, via the same free
+  10-slot pods as orbital drops (since 2.1.13 also at non-planet locations such as the
+  solar system edge). Each receiving request can be set to import from the planet, from
+  platforms, or both. Transfers are automatic only — they cannot be triggered by hand. A
+  parked "depot" platform can therefore resupply passing haulers without any rocket
 - Create dedicated platforms per route — don't use the same platform as
   both a cargo hauler and a science producer
 
